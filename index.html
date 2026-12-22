@@ -17,21 +17,21 @@
       </header>
 
       <section class="scoreboard" aria-label="Total score">
-        <div class="score-card score-x">
-          <span class="player-mark" aria-hidden="true">X</span>
-          <span class="player-label">Player X</span>
-          <strong class="score" id="score-x">0</strong>
+        <div class="score-card score-x" id="player-1-card">
+          <span class="player-mark" id="player-1-mark" aria-hidden="true">X</span>
+          <span class="player-label">Player 1</span>
+          <strong class="score" id="score-player-1">0</strong>
         </div>
         <div class="score-divider" aria-hidden="true"></div>
-        <div class="score-card score-o">
-          <span class="player-mark" aria-hidden="true">O</span>
-          <span class="player-label">Player O</span>
-          <strong class="score" id="score-o">0</strong>
+        <div class="score-card score-o" id="player-2-card">
+          <span class="player-mark" id="player-2-mark" aria-hidden="true">O</span>
+          <span class="player-label">Player 2</span>
+          <strong class="score" id="score-player-2">0</strong>
         </div>
       </section>
 
       <section class="round" aria-label="Current round">
-        <p class="status" id="status" aria-live="polite">Player X's turn</p>
+        <p class="status" id="status" aria-live="polite">Player 1's turn</p>
         <div class="board" id="board" aria-label="Tic Tac Toe board">
           <button class="cell" type="button" data-cell="0" aria-label="Row 1, column 1"></button>
           <button class="cell" type="button" data-cell="1" aria-label="Row 1, column 2"></button>

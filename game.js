@@ -12,13 +12,24 @@ const winningLines = [
 const boardElement = document.querySelector("#board");
 const cells = [...document.querySelectorAll("[data-cell]")];
 const statusElement = document.querySelector("#status");
-const scoreXElement = document.querySelector("#score-x");
-const scoreOElement = document.querySelector("#score-o");
+const scoreElements = {
+  player1: document.querySelector("#score-player-1"),
+  player2: document.querySelector("#score-player-2"),
+};
+const playerMarkElements = {
+  player1: document.querySelector("#player-1-mark"),
+  player2: document.querySelector("#player-2-mark"),
+};
+const playerCardElements = {
+  player1: document.querySelector("#player-1-card"),
+  player2: document.querySelector("#player-2-card"),
+};
 const nextRoundButton = document.querySelector("#next-round");
 
 let board = Array(9).fill(null);
-let currentPlayer = "X";
-let scores = { X: 0, O: 0 };
+let playerMarks = { player1: "X", player2: "O" };
+let currentPlayer = "player1";
+let scores = { player1: 0, player2: 0 };
 let roundOver = false;
 
 function getWinningLine() {
@@ -43,27 +54,32 @@ function render() {
     );
   });
 
-  scoreXElement.textContent = scores.X;
-  scoreOElement.textContent = scores.O;
+  for (const player of ["player1", "player2"]) {
+    const mark = playerMarks[player];
+    scoreElements[player].textContent = scores[player];
+    playerMarkElements[player].textContent = mark;
+    playerCardElements[player].classList.toggle("score-x", mark === "X");
+    playerCardElements[player].classList.toggle("score-o", mark === "O");
+  }
   nextRoundButton.hidden = !roundOver;
 }
 
 function play(index) {
   if (roundOver || board[index] !== null) return;
 
-  board[index] = currentPlayer;
+  board[index] = playerMarks[currentPlayer];
   const winningLine = getWinningLine();
 
   if (winningLine) {
     scores[currentPlayer] += 1;
     roundOver = true;
-    statusElement.textContent = `Player ${currentPlayer} wins!`;
+    statusElement.textContent = `${currentPlayer === "player1" ? "Player 1" : "Player 2"} wins!`;
   } else if (board.every((cell) => cell !== null)) {
     roundOver = true;
     statusElement.textContent = "It's a draw!";
   } else {
-    currentPlayer = currentPlayer === "X" ? "O" : "X";
-    statusElement.textContent = `Player ${currentPlayer}'s turn`;
+    currentPlayer = currentPlayer === "player1" ? "player2" : "player1";
+    statusElement.textContent = `${currentPlayer === "player1" ? "Player 1" : "Player 2"}'s turn`;
   }
 
   render();
@@ -74,9 +90,10 @@ function play(index) {
 
 function startNextRound() {
   board = Array(9).fill(null);
-  currentPlayer = "X";
+  playerMarks = { player1: playerMarks.player2, player2: playerMarks.player1 };
+  currentPlayer = playerMarks.player1 === "X" ? "player1" : "player2";
   roundOver = false;
-  statusElement.textContent = "Player X's turn";
+  statusElement.textContent = `${currentPlayer === "player1" ? "Player 1" : "Player 2"}'s turn`;
   render();
 }
 
