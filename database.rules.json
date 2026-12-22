@@ -1,0 +1,46 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomCode": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('players/player1').val() == auth.uid) || (data.exists() && (data.child('players/player1').val() == auth.uid || data.child('players/player2').val() == auth.uid || (data.child('players/player2').val() == null && newData.child('players/player2').val() == auth.uid && newData.child('players/player1').val() == data.child('players/player1').val()))))",
+        ".validate": "newData.hasChildren(['players', 'state'])",
+        "players": {
+          "player1": {
+            ".validate": "newData.isString() && ((!data.exists() && newData.val() == auth.uid) || (data.exists() && newData.val() == data.val()))"
+          },
+          "player2": {
+            ".validate": "(!newData.exists() && !data.exists()) || (newData.isString() && ((data.exists() && newData.val() == data.val()) || (!data.exists() && newData.val() == auth.uid && root.child('rooms').child($roomCode).child('players/player1').val() != auth.uid)))"
+          }
+        },
+        "state": {
+          "board": {
+            ".validate": "newData.isString() && newData.val().length == 9"
+          },
+          "xPlayer": {
+            ".validate": "newData.val() == 'player1' || newData.val() == 'player2'"
+          },
+          "turn": {
+            ".validate": "newData.val() == 'player1' || newData.val() == 'player2'"
+          },
+          "scores": {
+            "player1": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "player2": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            ".validate": "newData.hasChildren(['player1', 'player2'])"
+          },
+          "roundOver": {
+            ".validate": "newData.isBoolean()"
+          },
+          "winner": {
+            ".validate": "newData.val() == null || newData.val() == 'player1' || newData.val() == 'player2'"
+          },
+          ".validate": "newData.hasChildren(['board', 'xPlayer', 'turn', 'scores', 'roundOver'])"
+        }
+      }
+    }
+  }
+}

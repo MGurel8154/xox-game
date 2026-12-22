@@ -6,15 +6,26 @@
     <meta name="theme-color" content="#101216">
     <title>Tic Tac Toe</title>
     <link rel="stylesheet" href="style.css">
-    <script src="game.js" defer></script>
+    <script type="module" src="game.js"></script>
   </head>
   <body>
     <main class="game">
       <header class="game-header">
-        <p class="eyebrow">LOCAL MULTIPLAYER</p>
+        <p class="eyebrow">LOCAL & ONLINE MULTIPLAYER</p>
         <h1>Tic Tac Toe</h1>
         <p class="subtitle">Take turns. Get three in a row.</p>
       </header>
+
+      <section class="online-controls" aria-label="Online game">
+        <button id="create-room" type="button" disabled>Create online room</button>
+        <div class="join-room">
+          <label class="visually-hidden" for="room-code">Room code</label>
+          <input id="room-code" type="text" placeholder="Room code" maxlength="8" autocomplete="off">
+          <button id="join-room" type="button" disabled>Join</button>
+        </div>
+        <p class="room-status" id="room-status" aria-live="polite">Connecting to Firebase...</p>
+        <button class="copy-link" id="copy-room-link" type="button" hidden>Copy invite link</button>
+      </section>
 
       <section class="scoreboard" aria-label="Total score">
         <div class="score-card score-x" id="player-1-card">
@@ -45,7 +56,7 @@
         </div>
         <button class="next-round" id="next-round" type="button" hidden>New round</button>
       </section>
-      <p class="score-note">Score resets when you refresh the page.</p>
+      <p class="score-note">Local score resets when you refresh; online room scores stay in the room.</p>
     </main>
   </body>
 </html>
