@@ -335,11 +335,12 @@ function startNextLocalRound() {
 }
 
 async function initializeFirebase() {
-  const configured = Object.values(firebaseConfig).every(
-    (value) => typeof value === "string" && value.trim() !== "",
+  const requiredConfigFields = ["apiKey", "authDomain", "databaseURL", "projectId", "appId"];
+  const configured = requiredConfigFields.every((field) =>
+    typeof firebaseConfig[field] === "string" && firebaseConfig[field].trim() !== ""
   );
   if (!configured) {
-    updateRoomMessage("Add your Firebase web app settings to firebase-config.js to enable online rooms.");
+    updateRoomMessage("Add your Firebase web app settings, including databaseURL, to firebase-config.js.");
     return;
   }
 
