@@ -189,28 +189,40 @@ async function joinRoom(code) {
   joinRoomButton.disabled = true;
   try {
     const roomRef = databaseApi.ref(databaseApi.database, `rooms/${normalizedCode}`);
-    const result = await databaseApi.runTransaction(roomRef, (roomData) => {
-      if (!roomData) return;
-      if (roomData.players.player1 === currentUser.uid ||
-          roomData.players.player2 === currentUser.uid) {
-        return roomData;
-      }
-      if (!roomData.players.player2) {
-        return {
-          ...roomData,
-          players: { ...roomData.players, player2: currentUser.uid },
-        };
+    const roomSnapshot = await databaseApi.get(roomRef);
+    if (!roomSnapshot.exists()) {
+      throw new Error("That room does not exist. Check the invite link or room code.");
+    }
+
+    const roomData = roomSnapshot.val();
+    if (roomData.players.player1 === currentUser.uid) {
+      openRoom(normalizedCode, "player1");
+      return;
+    }
+    if (roomData.players.player2 === currentUser.uid) {
+      openRoom(normalizedCode, "player2");
+      return;
+    }
+    if (roomData.players.player2) {
+      throw new Error("That room is already full.");
+    }
+
+    const player2Ref = databaseApi.ref(
+      databaseApi.database,
+      `rooms/${normalizedCode}/players/player2`,
+    );
+    const result = await databaseApi.runTransaction(player2Ref, (player2Uid) => {
+      if (player2Uid === null || player2Uid === currentUser.uid) {
+        return currentUser.uid;
       }
       return;
     });
 
     if (!result.committed) {
-      throw new Error("That room does not exist or is already full.");
+      throw new Error("That room was just filled by another player.");
     }
 
-    const roomData = result.snapshot.val();
-    const player = roomData.players.player1 === currentUser.uid ? "player1" : "player2";
-    openRoom(normalizedCode, player);
+    openRoom(normalizedCode, "player2");
   } finally {
     joinRoomButton.disabled = false;
   }
@@ -357,6 +369,7 @@ async function initializeFirebase() {
 
     databaseApi = {
       database: databaseSdk.getDatabase(app),
+      get: databaseSdk.get,
       onValue: databaseSdk.onValue,
       ref: databaseSdk.ref,
       runTransaction: databaseSdk.runTransaction,
