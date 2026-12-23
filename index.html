@@ -42,7 +42,11 @@
       </section>
 
       <section class="round" aria-label="Current round">
-        <p class="status" id="status" aria-live="polite">Player 1's turn</p>
+        <p class="status" aria-live="polite">
+          <span id="status-message">Player 1's turn</span>
+          <span class="status-separator" aria-hidden="true">·</span>
+          <span class="status-mode" id="connection-mode">Offline</span>
+        </p>
         <div class="board" id="board" aria-label="Tic Tac Toe board">
           <button class="cell" type="button" data-cell="0" aria-label="Row 1, column 1"></button>
           <button class="cell" type="button" data-cell="1" aria-label="Row 1, column 2"></button>

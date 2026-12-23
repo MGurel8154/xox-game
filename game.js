@@ -15,7 +15,8 @@ const roomAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 const boardElement = document.querySelector("#board");
 const cells = [...document.querySelectorAll("[data-cell]")];
-const statusElement = document.querySelector("#status");
+const statusMessageElement = document.querySelector("#status-message");
+const connectionModeElement = document.querySelector("#connection-mode");
 const scoreElements = {
   player1: document.querySelector("#score-player-1"),
   player2: document.querySelector("#score-player-2"),
@@ -92,12 +93,13 @@ function render() {
   }
 
   if (roundOver) {
-    statusElement.textContent = winner ? `${playerName(winner)} wins!` : "It's a draw!";
+    statusMessageElement.textContent = winner ? `${playerName(winner)} wins!` : "It's a draw!";
   } else if (onlineRoom && !bothPlayersJoined) {
-    statusElement.textContent = "Waiting for Player 2 to join...";
+    statusMessageElement.textContent = "Waiting for Player 2 to join...";
   } else {
-    statusElement.textContent = `${playerName(currentPlayer)}'s turn`;
+    statusMessageElement.textContent = `${playerName(currentPlayer)}'s turn`;
   }
+  connectionModeElement.textContent = onlineRoom ? "Online" : "Offline";
 
   nextRoundButton.hidden = !roundOver || !bothPlayersJoined;
 }

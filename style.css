@@ -201,6 +201,17 @@ h1 {
   text-align: center;
 }
 
+.status-separator,
+.status-mode {
+  color: #747b88;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.status-separator {
+  margin: 0 0.35em;
+}
+
 .board {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
