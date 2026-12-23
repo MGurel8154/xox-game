@@ -15,7 +15,8 @@ const roomAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 const boardElement = document.querySelector("#board");
 const cells = [...document.querySelectorAll("[data-cell]")];
-const statusMessageElement = document.querySelector("#status-message");
+const statusMessageElement =
+  document.querySelector("#status-message") ?? document.querySelector("#status");
 const connectionModeElement = document.querySelector("#connection-mode");
 const scoreElements = {
   player1: document.querySelector("#score-player-1"),
@@ -99,7 +100,9 @@ function render() {
   } else {
     statusMessageElement.textContent = `${playerName(currentPlayer)}'s turn`;
   }
-  connectionModeElement.textContent = onlineRoom ? "Online" : "Offline";
+  if (connectionModeElement) {
+    connectionModeElement.textContent = onlineRoom ? "Online" : "Offline";
+  }
 
   nextRoundButton.hidden = !roundOver || !bothPlayersJoined;
 }
@@ -448,4 +451,7 @@ copyRoomLinkButton.addEventListener("click", async () => {
 });
 
 render();
-await initializeFirebase();
+initializeFirebase().catch((error) => {
+  console.error("Firebase startup failed:", error);
+  updateRoomMessage(`Online play is unavailable: ${error.message}`, true);
+});
