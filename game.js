@@ -57,7 +57,7 @@ function otherPlayer(player) {
 
 function getWinningLine(cellsToCheck = board) {
   return winningLines.find(([first, second, third]) =>
-    cellsToCheck[first] &&
+    (cellsToCheck[first] === "X" || cellsToCheck[first] === "O") &&
     cellsToCheck[first] === cellsToCheck[second] &&
     cellsToCheck[first] === cellsToCheck[third]
   );
